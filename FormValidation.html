@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Signup / Login Form</title>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Signup</h2>
+    <form id="signupForm">
+      <input type="text" id="name" placeholder="Full Name">
+      <div class="error" id="nameError"></div>
+      
+      <input type="date" id="dob" placeholder="Date of Birth">
+      <div class="error" id="dobError"></div>
+      
+      <input type="text" id="phone" placeholder="Phone Number">
+      <div class="error" id="phoneError"></div>
+      
+      <input type="email" id="email" placeholder="Email">
+      <div class="error" id="emailError"></div>
+      
+      <input type="password" id="password" placeholder="Password">
+      <div class="error" id="passwordError"></div>
+      
+      <button type="submit">Sign Up</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", function(event) {
+      event.preventDefault(); // prevent form submit until valid
+      let valid = true;
+
+      // Name validation
+      let name = document.getElementById("name").value.trim();
+      if (name.length < 2) {
+        document.getElementById("nameError").textContent = "Name must be at least 2 characters";
+        valid = false;
+      } else {
+        document.getElementById("nameError").textContent = "";
+      }
+
+      // DOB validation (age > 13)
+      let dob = document.getElementById("dob").value;
+      if (!dob) {
+        document.getElementById("dobError").textContent = "Please enter your Date of Birth";
+        valid = false;
+      } else {
+        let today = new Date();
+        let birthDate = new Date(dob);
+        let age = today.getFullYear() - birthDate.getFullYear();
+        let monthDiff = today.getMonth() - birthDate.getMonth();
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+          age--;
+        }
+        if (age < 13) {
+          document.getElementById("dobError").textContent = "You must be at least 13 years old";
+          valid = false;
+        } else {
+          document.getElementById("dobError").textContent = "";
+        }
+      }
+
+      // Phone validation
+      let phone = document.getElementById("phone").value.trim();
+      let phoneRegex = /^[0-9]{10}$/;
+      if (!phoneRegex.test(phone)) {
+        document.getElementById("phoneError").textContent = "Phone must be 10 digits";
+        valid = false;
+      } else {
+        document.getElementById("phoneError").textContent = "";
+      }
+
+      // Email validation
+      let email = document.getElementById("email").value.trim();
+      let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        document.getElementById("emailError").textContent = "Invalid email format";
+        valid = false;
+      } else {
+        document.getElementById("emailError").textContent = "";
+      }
+
+      // Password validation
+      let password = document.getElementById("password").value;
+      if (password.length < 6) {
+        document.getElementById("passwordError").textContent = "Password must be at least 6 characters";
+        valid = false;
+      } else {
+        document.getElementById("passwordError").textContent = "";
+      }
+
+      if (valid) {
+        alert("Signup successful!");
+        this.reset();
+      }
+    });
+  </script>
+</body>
+</html>
